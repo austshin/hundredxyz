@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hundred — Built for Trading Creators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080A0F;
+      --surface: #0E1118;
+      --border: rgba(255,255,255,0.07);
+      --accent: #C9F23A;
+      --accent-dim: rgba(201,242,58,0.12);
+      --text: #F0F2F5;
+      --muted: #6B7280;
+      --sub: #9CA3AF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(8,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #080A0F !important;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 48px 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(201,242,58,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(201,242,58,0.2);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      width: fit-content;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      max-width: 900px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 18px;
+      color: var(--sub);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 44px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #080A0F;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(201,242,58,0.25); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--sub);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      padding: 14px 0;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-secondary:hover { color: var(--text); }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 80px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -1px;
+    }
+
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    /* ── PROBLEM ── */
+    .problem {
+      padding: 120px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .problem-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .problem-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,80,80,0.1);
+      border: 1px solid rgba(255,80,80,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .problem-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .problem-text p { font-size: 14px; color: var(--muted); }
+
+    .problem-right h2 { margin-bottom: 20px; }
+    .problem-right p { color: var(--sub); font-size: 17px; line-height: 1.8; font-weight: 300; }
+
+    /* ── WHAT WE DO ── */
+    .services {
+      padding: 120px 0;
+    }
+
+    .services-header {
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .services-header p { color: var(--sub); font-size: 17px; margin-top: 16px; font-weight: 300; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--bg);
+      padding: 36px 32px;
+      transition: background 0.2s;
+    }
+
+    .service-card:hover { background: var(--surface); }
+
+    .service-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .service-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--sub);
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .for-section {
+      padding: 120px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .for-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .for-card {
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .for-card.highlight {
+      border-color: rgba(201,242,58,0.25);
+      background: rgba(201,242,58,0.03);
+    }
+
+    .for-card.highlight::before {
+      content: 'BEST FIT';
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(201,242,58,0.2);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .for-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .for-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── TIERS ── */
+    .tiers {
+      padding: 120px 0;
+    }
+
+    .tiers-header { max-width: 600px; margin-bottom: 64px; }
+    .tiers-header p { color: var(--sub); font-size: 17px; margin-top: 16px; font-weight: 300; }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-card.featured {
+      border-color: rgba(201,242,58,0.3);
+      background: linear-gradient(135deg, rgba(201,242,58,0.05) 0%, var(--surface) 60%);
+      position: relative;
+    }
+
+    .tier-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      color: #080A0F;
+      background: var(--accent);
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+
+    .tier-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .tier-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .tier-price sub {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .tier-note { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+    .tier-divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+    .tier-features { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+    .tier-features li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--sub);
+      align-items: flex-start;
+    }
+
+    .tier-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tier-cta {
+      margin-top: 32px;
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .tier-cta-outline {
+      background: transparent;
+      border: 1px solid var(--border) !important;
+      color: var(--sub);
+    }
+
+    .tier-cta-outline:hover { border-color: rgba(255,255,255,0.2) !important; color: var(--text); }
+
+    .tier-cta-solid {
+      background: var(--accent);
+      color: #080A0F;
+    }
+
+    .tier-cta-solid:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── PROCESS ── */
+    .process {
+      padding: 120px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 56px;
+    }
+
+    .step {
+      background: var(--bg);
+      padding: 32px 28px;
+    }
+
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: rgba(201,242,58,0.15);
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 140px 0;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px; }
+    .cta-inner p { color: var(--sub); font-size: 18px; font-weight: 300; margin-bottom: 40px; line-height: 1.7; }
+
+    /* ── INTAKE FORM ── */
+    .form-section {
+      padding: 120px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .form-info h2 { margin-bottom: 20px; }
+    .form-info p { color: var(--sub); font-size: 16px; line-height: 1.8; font-weight: 300; margin-bottom: 32px; }
+
+    .form-perks { display: flex; flex-direction: column; gap: 12px; }
+    .form-perk {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .perk-icon {
+      width: 32px; height: 32px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(201,242,58,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .form-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 20px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(201,242,58,0.4);
+    }
+
+    .field select option { background: #0E1118; }
+
+    .field textarea { resize: vertical; min-height: 90px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 24px;
+      background: var(--accent);
+      color: #080A0F;
+      border: none;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(201,242,58,0.2); }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo { font-size: 18px; }
+    footer p { font-size: 13px; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 16px; }
+      .hero { padding: 120px 24px 60px; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+      .container { padding: 0 24px; }
+      .problem-grid, .for-grid, .tiers-grid, .form-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .services-grid, .process-steps { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">hundred<span>.</span>xyz</div>
+    <div class="nav-links">
+      <a href="#services">What We Do</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#apply" class="nav-cta">Apply Now →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-tag">For Trading &amp; Investing Creators</div>
+    <h1>You've Built the<br/>Audience. Now<br/><em>Monetize It Right.</em></h1>
+    <p class="hero-sub">
+      We wire the full backend for trading and investing content creators — affiliates, Discord, paid community, and a funnel that actually converts. Built by the team behind one of the largest trading communities online.
+    </p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary">Apply to Work With Us →</a>
+      <a href="#services" class="btn-secondary">See what's included ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2<span>M+</span></div>
+        <div class="stat-label">YouTube subscribers in our network</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60<span>K+</span></div>
+        <div class="stat-label">Newsletter subscribers managed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$75<span>K</span></div>
+        <div class="stat-label">Single sponsorship deal closed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="problem-grid">
+        <div class="problem-list">
+          <div class="problem-item">
+            <div class="problem-icon">💸</div>
+            <div class="problem-text">
+              <strong>No affiliate infrastructure</strong>
+              <p>Your trading content drives real buying decisions — but you have no exchange deals, no sub-affiliate setup, and no rev-share capture.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon">👻</div>
+            <div class="problem-text">
+              <strong>No community backend</strong>
+              <p>You're growing an audience but there's no Discord, no paid tier, no recurring revenue. Every month starts from zero.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon">🔀</div>
+            <div class="problem-text">
+              <strong>No conversion funnel</strong>
+              <p>Viewers watch your content and leave. There's no email capture, no onboarding sequence, no path from viewer to paying member.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon">🤝</div>
+            <div class="problem-text">
+              <strong>No sponsorship leverage</strong>
+              <p>You don't know what your audience is worth to brands, and you're leaving five-figure deals on the table every quarter.</p>
+            </div>
+          </div>
+        </div>
+        <div class="problem-right">
+          <div class="section-label">The Problem</div>
+          <h2>Great content. Broken monetization.</h2>
+          <p>
+            Most trading creators are exceptional at charts, calls, and content. The problem isn't the audience — it's everything that should be happening behind it. The backend that turns views into recurring revenue is either missing entirely or duct-taped together.
+          </p>
+          <p style="margin-top:20px;">
+            That's what we fix. We've already built this infrastructure for a channel with millions of subscribers. Now we install it for you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="section-label">What We Do</div>
+        <h2>The full monetization stack, built for your channel.</h2>
+        <p>We don't do generic creator consulting. Everything we build is specific to trading and investing content — the affiliate relationships, the community dynamics, the sponsorship deal structures.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Affiliate Network Setup</h3>
+          <p>We plug you into our exchange affiliate relationships — BloFin, Bitunix, MEXC, and others. You get better commission tiers than you'd negotiate solo, and we handle the rev-share structure.</p>
+          <div class="service-tags">
+            <span class="tag">Sub-affiliate</span>
+            <span class="tag">Rev-share</span>
+            <span class="tag">Exchange deals</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Discord &amp; Community Build</h3>
+          <p>Full Discord architecture — roles, XP/points system, gated paid tiers, trading alerts channel, weekly market updates, and resource library. Whop integration for subscription management.</p>
+          <div class="service-tags">
+            <span class="tag">Discord setup</span>
+            <span class="tag">Whop</span>
+            <span class="tag">Paid tiers</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Lead Funnel Design</h3>
+          <p>Email capture, newsletter setup, onboarding sequence, and a conversion path from viewer to subscriber to paid community member. We design the full funnel and hand it off with SOPs.</p>
+          <div class="service-tags">
+            <span class="tag">Email capture</span>
+            <span class="tag">Newsletter</span>
+            <span class="tag">Onboarding</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Sponsorship Positioning</h3>
+          <p>We build your sponsorship deck, define your media kit, and help you approach and negotiate brand deals — from crypto-native companies to fintech and trading tools.</p>
+          <div class="service-tags">
+            <span class="tag">Media kit</span>
+            <span class="tag">Deal flow</span>
+            <span class="tag">Negotiation</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3>Content Monetization Strategy</h3>
+          <p>We audit your existing content output and map every piece to a revenue action — affiliate placement, community promotion, or sponsorship inventory. No more free impressions.</p>
+          <div class="service-tags">
+            <span class="tag">YouTube</span>
+            <span class="tag">Short-form</span>
+            <span class="tag">Newsletter</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">06</div>
+          <h3>Ongoing Operations</h3>
+          <p>For retained clients, we handle weekly market updates for your Discord, research report templates, affiliate dashboard tracking, and monthly revenue reviews.</p>
+          <div class="service-tags">
+            <span class="tag">Retainer</span>
+            <span class="tag">Reporting</span>
+            <span class="tag">Alpha reports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="for-section">
+    <div class="container">
+      <div class="section-label">Who It's For</div>
+      <h2>We're selective. Here's who qualifies.</h2>
+      <div class="for-grid">
+        <div class="for-card highlight">
+          <h3>Established Creators (5K+ followers)</h3>
+          <p>You have an audience on YouTube, TikTok, or Instagram in the trading/investing space but haven't wired the monetization backend. This is our core client. You already have proof of concept — we install the revenue infrastructure.</p>
+        </div>
+        <div class="for-card highlight">
+          <h3>Monetizing But Leaving Money</h3>
+          <p>You have some affiliates running but no sub-affiliate structure, no paid community, and no sponsorship pipeline. We audit and optimize your existing setup, then fill in what's missing.</p>
+        </div>
+        <div class="for-card">
+          <h3>Pre-Revenue (Under 5K)</h3>
+          <p>We don't take you as an agency client yet — you're not ready for the full build. But our community (launching soon) is exactly where you should start. You'll get the playbook and frameworks to get yourself to 5K first.</p>
+        </div>
+        <div class="for-card">
+          <h3>Non-Trading Niches</h3>
+          <p>Our affiliate network and community frameworks are trading-specific. If you're in a different niche, this won't be the right fit. We'd rather be the best in one vertical than mediocre across many.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS -->
+  <section class="tiers" id="pricing">
+    <div class="container">
+      <div class="tiers-header">
+        <div class="section-label">Pricing</div>
+        <h2>Two ways to work with us.</h2>
+        <p>We keep it simple. A one-time build engagement, or an ongoing partnership where we stay hands-on with your operation.</p>
+      </div>
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-name">Network Access</div>
+          <div class="tier-price">$1,500<sub></sub></div>
+          <div class="tier-note">One-time setup fee</div>
+          <hr class="tier-divider"/>
+          <ul class="tier-features">
+            <li>Sub-affiliate onboarding (2–3 exchanges)</li>
+            <li>Rev-share structure setup</li>
+            <li>Affiliate dashboard access</li>
+            <li>Basic Discord framework</li>
+            <li>1 onboarding call</li>
+          </ul>
+          <a href="#apply" class="tier-cta tier-cta-outline">Apply →</a>
+        </div>
+        <div class="tier-card featured">
+          <div class="tier-name">Full Build</div>
+          <div class="tier-price">$3,500<sub></sub></div>
+          <div class="tier-note">One-time engagement</div>
+          <hr class="tier-divider"/>
+          <ul class="tier-features">
+            <li>Everything in Network Access</li>
+            <li>Full Discord build + paid tier setup</li>
+            <li>Whop community configuration</li>
+            <li>Lead funnel + email capture setup</li>
+            <li>Sponsorship deck + media kit</li>
+            <li>Content monetization audit</li>
+            <li>3 strategy calls + handoff SOPs</li>
+          </ul>
+          <a href="#apply" class="tier-cta tier-cta-solid">Apply →</a>
+        </div>
+        <div class="tier-card">
+          <div class="tier-name">Growth Partner</div>
+          <div class="tier-price">$1,500<sub>/mo</sub></div>
+          <div class="tier-note">Requires Full Build first</div>
+          <hr class="tier-divider"/>
+          <ul class="tier-features">
+            <li>Everything in Full Build (ongoing)</li>
+            <li>Weekly Discord market update</li>
+            <li>Monthly revenue review call</li>
+            <li>Active sponsorship deal sourcing</li>
+            <li>Affiliate commission optimization</li>
+            <li>Content monetization consulting</li>
+          </ul>
+          <a href="#apply" class="tier-cta tier-cta-outline">Apply →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2>Four steps from application to live.</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Apply</h3>
+          <p>Fill out the short application below. Takes 5 minutes. We review every submission and respond within 48 hours.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Discovery Call</h3>
+          <p>If qualified, we schedule a 30-minute call to audit your current setup, understand your goals, and map a plan.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Build Sprint</h3>
+          <p>We execute the build in a focused 2–3 week sprint — affiliate setup, Discord, funnel, sponsorship deck. You stay in the loop.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Handoff + Launch</h3>
+          <p>You get everything documented with SOPs. We do a final walkthrough call and you're live. Growth Partner clients continue from here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTAKE FORM -->
+  <section class="form-section" id="apply">
+    <div class="container">
+      <div class="form-wrap">
+        <div class="form-info">
+          <div class="section-label">Apply Now</div>
+          <h2>Let's see if we're a fit.</h2>
+          <p>We take on a limited number of new clients each month. Fill out the form and we'll get back to you within 48 hours with next steps.</p>
+          <div class="form-perks">
+            <div class="form-perk"><div class="perk-icon">⚡</div>Response within 48 hours</div>
+            <div class="form-perk"><div class="perk-icon">🔒</div>Application is confidential</div>
+            <div class="form-perk"><div class="perk-icon">📞</div>Discovery call if qualified</div>
+            <div class="form-perk"><div class="perk-icon">🚫</div>No obligation after applying</div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Application</h3>
+          <div class="field-group">
+            <div class="field-row">
+              <div class="field">
+                <label>First Name</label>
+                <input type="text" placeholder="Alex" />
+              </div>
+              <div class="field">
+                <label>Last Name</label>
+                <input type="text" placeholder="Chen" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" placeholder="you@email.com" />
+            </div>
+            <div class="field">
+              <label>Your Main Platform + Handle</label>
+              <input type="text" placeholder="YouTube @yourhandle / TikTok @yourhandle" />
+            </div>
+            <div class="field">
+              <label>Audience Size (combined)</label>
+              <select>
+                <option value="">Select range...</option>
+                <option>Under 5,000</option>
+                <option>5,000 – 25,000</option>
+                <option>25,000 – 100,000</option>
+                <option>100,000 – 500,000</option>
+                <option>500,000+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Current Monthly Revenue from Content</label>
+              <select>
+                <option value="">Select range...</option>
+                <option>$0 — not monetized yet</option>
+                <option>Under $1,000/mo</option>
+                <option>$1,000 – $5,000/mo</option>
+                <option>$5,000 – $20,000/mo</option>
+                <option>$20,000+/mo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>What's the biggest gap in your monetization right now?</label>
+              <textarea placeholder="e.g. No affiliate deals, no Discord community, no email list, no sponsorship strategy..."></textarea>
+            </div>
+          </div>
+          <button class="submit-btn">Submit Application →</button>
+          <p class="form-note">We review all applications and respond within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">hundred<span>.</span>xyz</div>
+    <p>© 2025 Hundred. Built for the trading creator economy.</p>
+  </footer>
+
+</body>
+</html>
